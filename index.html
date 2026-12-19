@@ -6,25 +6,18 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title>Mesto — места и фотографии</title>
   <meta name="description" content="Фотографии мест и личные карточки в Mesto." />
-  <script type="module" crossorigin src="./assets/index-C0H-zU-H.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DIf_nd6u.css">
+  <script type="module" crossorigin src="./assets/index-Dv7UohHE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RwhHjMVk.css">
 </head>
 <body class="page">
   <div class="page__content">
     <header class="header page__section"><img src="./assets/logo-C_QQpFK1.svg" alt="Логотип проекта Mesto" class="logo header__logo" /></header>
     <main class="content">
-      <form class="page__section api-connection" hidden>
-        <h1>Подключение Mesto</h1>
-        <p>Введите токен Практикума для группы apf-cohort-203. Сайт использует его для прямых запросов к Практикуму, пока открыта вкладка.</p>
-        <label for="mesto-token">Токен Mesto</label>
-        <input id="mesto-token" type="password" required autocomplete="off" spellcheck="false">
-        <button type="submit">Подключить</button>
-      </form>
       <div class="page__section app-status">
         <p class="app-status__message" role="status"></p>
         <button class="app-status__retry" type="button" hidden>Повторить подключение</button>
       </div>
-      <section class="profile page__section" data-auth-required hidden>
+      <section class="profile page__section" data-requires-profile hidden>
         <button type="button" class="profile__image" aria-label="Обновить аватар"></button>
         <div class="profile__info">
           <h1 class="profile__title"></h1>
@@ -33,7 +26,7 @@
         </div>
         <button class="profile__add-button" type="button" aria-label="Добавить место"></button>
       </section>
-      <section class="places page__section" data-auth-required hidden><ul class="places__list"></ul></section>
+      <section class="places page__section" data-requires-profile hidden><ul class="places__list"></ul></section>
     </main>
     <footer class="footer page__section"><p class="footer__copyright">© 2025 Mesto Russia</p></footer>
 
@@ -42,7 +35,8 @@
         <button type="button" class="popup__close" aria-label="Закрыть"></button>
         <h2 class="popup__title" id="edit-profile-title">Редактировать профиль</h2>
         <form class="popup__form" name="edit-profile" novalidate>
-          <label class="popup__label"><input type="text" name="user-name" id="user-name" aria-label="Имя" aria-describedby="user-name-error" class="popup__input popup__input_type_name" placeholder="Имя" minlength="2" maxlength="40" required pattern="[A-Za-zА-Яа-яЁё \-]+" /></label>
+          <label class="popup__label"><input type="text" name="user-name" id="user-name" aria-label="Имя" aria-describedby="user-name-error" class="popup__input popup__input_type_name" placeholder="Имя" minlength="2" maxlength="40" required pattern="[A-Za-zА-Яа-яЁё \-]+"
+            data-error-message="Разрешены только латинские и кириллические буквы, дефис и пробел." /></label>
           <span class="popup__error" id="user-name-error" aria-live="polite"></span>
           <label class="popup__label"><input type="text" name="user-description" id="user-description" aria-label="Занятие" aria-describedby="user-description-error" class="popup__input popup__input_type_description" placeholder="Занятие" minlength="2" maxlength="200" required /></label>
           <span class="popup__error" id="user-description-error" aria-live="polite"></span>
@@ -56,7 +50,8 @@
         <button type="button" class="popup__close" aria-label="Закрыть"></button>
         <h2 class="popup__title" id="new-card-title">Новое место</h2>
         <form class="popup__form" name="new-place" novalidate>
-          <label class="popup__label"><input type="text" name="place-name" id="place-name" aria-label="Название" aria-describedby="place-name-error" class="popup__input popup__input_type_card-name" placeholder="Название" minlength="2" maxlength="30" required pattern="[A-Za-zА-Яа-яЁё \-]+" /></label>
+          <label class="popup__label"><input type="text" name="place-name" id="place-name" aria-label="Название" aria-describedby="place-name-error" class="popup__input popup__input_type_card-name" placeholder="Название" minlength="2" maxlength="30" required pattern="[A-Za-zА-Яа-яЁё \-]+"
+            data-error-message="Разрешены только латинские и кириллические буквы, дефис и пробел." /></label>
           <span class="popup__error" id="place-name-error" aria-live="polite"></span>
           <label class="popup__label"><input type="url" name="place-link" id="place-link" aria-label="Ссылка на картинку" aria-describedby="place-link-error" class="popup__input popup__input_type_url" placeholder="Ссылка на картинку" required /></label>
           <span class="popup__error" id="place-link-error" aria-live="polite"></span>
@@ -87,14 +82,11 @@
       <div class="popup__content popup__content_content_info">
         <button type="button" class="popup__close" aria-label="Закрыть"></button>
         <div class="popup__info-body" tabindex="0">
-          <h2 class="popup__title" id="card-info-title"></h2>
-          <p class="popup__info-status" role="status"></p>
-          <div class="popup__info-details" hidden>
-            <dl class="popup__info"></dl>
-            <h3 class="popup__text">Понравилось пользователям</h3>
-            <p class="popup__info-empty" hidden>Пока никто не поставил лайк.</p>
-            <ul class="popup__list"></ul>
-          </div>
+          <h2 class="popup__title" id="card-info-title">Информация о карточке</h2>
+          <dl class="popup__info"></dl>
+          <h3 class="popup__text">Лайкнули:</h3>
+          <p class="popup__info-empty" hidden>Пока никто не поставил лайк.</p>
+          <ul class="popup__list"></ul>
         </div>
       </div>
     </div>
